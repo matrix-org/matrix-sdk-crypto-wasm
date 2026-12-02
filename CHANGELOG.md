@@ -1,11 +1,22 @@
 # UNRELEASED
 
--   Update matrix-rust-sdk to `d7ce2a0`
+-   Update matrix-rust-sdk to `0063d31`
+
+    -   Readwrite IndexedDB transactions in the crypto store now request
+        "strict" durability, so a transaction only counts as committed once
+        its changes have been written to persistent storage.
+        ([#7563](https://github.com/matrix-org/matrix-rust-sdk/pull/7563))
+
+    -   Decryption now retains the sticky marker of
+        [MSC4354](https://github.com/matrix-org/matrix-spec-proposals/pull/4354)
+        on the decrypted event.
+        ([#7508](https://github.com/matrix-org/matrix-rust-sdk/pull/7508))
 
     -   Add `OlmMachine::reset_cross_signing()`, which generates a new
         cross-signing identity without persisting it until the returned
         handle is committed.
         ([#7341](https://github.com/matrix-org/matrix-rust-sdk/pull/7341))
+
     -   In-room verification requests addressed to another user are now
         ignored, instead of being surfaced to every non-sender member of a
         room with more than two members.
