@@ -1,5 +1,7 @@
 # UNRELEASED
 
+# matrix-sdk-crypto-wasm v19.1.0
+
 -   Update matrix-rust-sdk to `0063d31`
 
     -   Readwrite IndexedDB transactions in the crypto store now request
