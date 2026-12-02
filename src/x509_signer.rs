@@ -19,6 +19,8 @@ use serde::Deserialize;
 use wasm_bindgen::{prelude::*, JsValue};
 use wasm_bindgen_futures::JsFuture;
 
+use crate::identifiers;
+
 pub fn wrap_x509_signer(
     raw_x509_signer: X509SignFn,
     raw_x509_validity: X509ValidityFn,
@@ -228,4 +230,13 @@ async fn await_signing_result(
         certificate_chain: signature.certificate_chain,
         signature_scheme,
     })
+}
+
+/// Parse the given PEM-encoded certificate, and determine if it matches the
+/// given User ID.
+///
+/// Returns `false` for unparseable certificates.
+#[wasm_bindgen(js_name = "x509CertMatchesUserId")]
+pub fn x509_cert_matches_user_id(user_id: &identifiers::UserId, certificate_pem: &str) -> bool {
+    matrix_sdk_crypto::x509::cert_matches_user_id(&user_id.inner, certificate_pem)
 }

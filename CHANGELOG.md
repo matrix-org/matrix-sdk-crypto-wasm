@@ -6,11 +6,10 @@
         gossiping, with the user's other devices that request it.
         ([#7588](https://github.com/matrix-org/matrix-rust-sdk/pull/7588))
 
-    -   Add `x509::cert_matches_user_id`, which checks whether an X.509
-        certificate matches a given Matrix user ID.
-        ([#7581](https://github.com/matrix-org/matrix-rust-sdk/pull/7581))
-
     -   Update vodozemac to [v0.12.0](https://github.com/matrix-org/vodozemac/releases/tag/0.12.0).
+
+-   Expose new method `x509CertMatchesUserId`.
+    ([#380](https://github.com/matrix-org/matrix-sdk-crypto-wasm/pull/380))
 
 -   Expose Typescript type definitions for `X509SignFn` and `X509ValidityFn`.
     ([#379](https://github.com/matrix-org/matrix-sdk-crypto-wasm/pull/379))
