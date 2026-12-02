@@ -24,8 +24,6 @@
         room with more than two members.
         ([#7269](https://github.com/matrix-org/matrix-rust-sdk/pull/7269))
 
--   Update matrix-rust-sdk to `0c23570`
-
     -   Automatically close indexeddb connections when the DB is dropped.
         ([#7469](https://github.com/matrix-org/matrix-rust-sdk/pull/7469))
 
@@ -45,10 +43,11 @@
 
 # matrix-sdk-crypto-wasm v19.0.1
 
--   Update vodozemac to 0.11.2, which fixes a panic when decoding Ed25519 keys
-    from Base64, along with several zeroization issues.
-    ([0.11.2](https://github.com/matrix-org/vodozemac/releases/tag/0.11.2),
-    [#366](https://github.com/matrix-org/matrix-sdk-crypto-wasm/pull/366))
+-   Update vodozemac to
+    [0.11.2](https://github.com/matrix-org/vodozemac/releases/tag/0.11.2),
+    which fixes a panic when decoding Ed25519 keys from Base64, along with
+    several zeroization issues.
+    ([#366](https://github.com/matrix-org/matrix-sdk-crypto-wasm/pull/366))
 
 # matrix-sdk-crypto-wasm v19.0.0
 
