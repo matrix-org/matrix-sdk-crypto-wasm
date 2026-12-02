@@ -138,11 +138,10 @@ impl OlmMachine {
         #[wasm_bindgen(unchecked_optional_param_type = "string")] store_passphrase: Option<String>,
         #[wasm_bindgen(unchecked_optional_param_type = "JsLogger")] logger: Option<JsLogger>,
         #[wasm_bindgen(unchecked_optional_param_type = "String")] ca_certs_pem: Option<String>,
-        #[wasm_bindgen(
-            unchecked_optional_param_type = "(item: Uint8Array) => Promise<{ signature_bytes: Uint8Array, certificate_chain: string }>"
-        )]
-        raw_x509_signer: Option<X509SignFn>,
-        #[wasm_bindgen(unchecked_optional_param_type = "() => number")] raw_x509_validity: Option<
+        #[wasm_bindgen(unchecked_optional_param_type = "X509SignFn")] raw_x509_signer: Option<
+            X509SignFn,
+        >,
+        #[wasm_bindgen(unchecked_optional_param_type = "X509ValidityFn")] raw_x509_validity: Option<
             X509ValidityFn,
         >,
     ) -> Promise {
@@ -204,11 +203,10 @@ impl OlmMachine {
         store_handle: &StoreHandle,
         #[wasm_bindgen(unchecked_optional_param_type = "JsLogger")] logger: Option<JsLogger>,
         #[wasm_bindgen(unchecked_optional_param_type = "String")] ca_certs_pem: Option<String>,
-        #[wasm_bindgen(
-            unchecked_optional_param_type = "(item: Uint8Array) => Promise<{ signature_bytes: Uint8Array, certificate_chain: string }>"
-        )]
-        raw_x509_signer: Option<X509SignFn>,
-        #[wasm_bindgen(unchecked_optional_param_type = "() => number")] raw_x509_validity: Option<
+        #[wasm_bindgen(unchecked_optional_param_type = "X509SignFn")] raw_x509_signer: Option<
+            X509SignFn,
+        >,
+        #[wasm_bindgen(unchecked_optional_param_type = "X509ValidityFn")] raw_x509_validity: Option<
             X509ValidityFn,
         >,
     ) -> Promise {

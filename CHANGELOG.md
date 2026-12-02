@@ -1,5 +1,8 @@
 # UNRELEASED
 
+-   Expose Typescript type definitions for `X509SignFn` and `X509ValidityFn`.
+    ([#379](https://github.com/matrix-org/matrix-sdk-crypto-wasm/pull/379))
+
 -   Update matrix-rust-sdk to `0063d31`
 
     -   Readwrite IndexedDB transactions in the crypto store now request

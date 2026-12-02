@@ -16,7 +16,7 @@ use matrix_sdk_crypto::{
     OlmMachineBuilder, SignatureError,
 };
 use serde::Deserialize;
-use wasm_bindgen::JsValue;
+use wasm_bindgen::{prelude::*, JsValue};
 use wasm_bindgen_futures::JsFuture;
 
 pub fn wrap_x509_signer(
@@ -50,19 +50,38 @@ enum JsSignerError {
 }
 
 /// The type of the user-provided JavaScript signer function for signing items
-/// via X.509. The returned JsValue must be an object like this:
+/// via X.509.
 ///
-/// ```
-/// {
-///     signature_bytes: Uint8Array,
-///     certificate_chain: string,
-///     signature_scheme: "RsaPssSha512"
-/// }
-/// ```
-///
-/// Note that `signature_scheme` must be "RsaPssSha512" since that is the only
-/// supported signature scheme.
+/// See the typescript documentation below.
 pub type X509SignFn = js_sys::Function<fn(Uint8Array) -> Promise<JsValue>>;
+
+#[wasm_bindgen(typescript_custom_section)]
+const X509_SIGN_FN_TYPE: &str = r#"
+/**
+ * The type of the user-provided JavaScript signer function for signing items
+ * via X.509.
+ *
+ * The function is called with one argument:
+ *
+ *  * a `Uint8Array` containing the raw data to be signed (typically an object
+ *    serialised with canonical JSON).
+ */
+export type X509SignFn = (message: Uint8Array) => Promise<X509SignerResult>;
+
+/**
+ * The result type for an {@link X509SignFn}.
+ */
+export type X509SignerResult = {
+    signature_bytes: Uint8Array;
+    certificate_chain: string;
+
+    /**
+     * The type of X.509 signature that was created. Must be "RsaPssSha512" since that is the only
+     * supported signature scheme.
+     */
+    signature_scheme: "RsaPssSha512";
+};
+"#;
 
 #[derive(Deserialize)]
 struct X509Signature {
@@ -78,13 +97,29 @@ struct X509Signature {
     pub signature_scheme: String,
 }
 
-/// The type of the user-provided JavaScript validity function that should
+/// User-provided JavaScript validity function that should
 /// return the certificate's validity period in milliseconds since the Unix
 /// epoch.
 ///
-/// The returned value must be a number representing the number of milliseconds
+/// The returned value is a number representing the number of milliseconds
 /// since the Unix epoch.
+///
+/// See the typescript documentation below.
 pub type X509ValidityFn = js_sys::Function<fn() -> JsValue>;
+
+#[wasm_bindgen(typescript_custom_section)]
+const X509_VALIDITY_FN_TYPE: &str = r#"
+
+/**
+ * The type of the user-provided JavaScript validity function that should
+ * return the certificate's validity period in milliseconds since the Unix
+ * epoch.
+ *
+ * The returned value must be a number representing the certificate's "not after"
+ * time, in milliseconds since the Unix epoch.
+ */
+export type X509ValidityFn = () => number;
+"#;
 
 #[derive(Debug)]
 struct JsRawX509Signer {
