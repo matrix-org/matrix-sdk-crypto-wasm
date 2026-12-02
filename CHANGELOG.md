@@ -24,6 +24,11 @@
         room with more than two members.
         ([#7269](https://github.com/matrix-org/matrix-rust-sdk/pull/7269))
 
+-   Update matrix-rust-sdk to `0c23570`
+
+    -   Automatically close indexeddb connections when the DB is dropped.
+        ([#7469](https://github.com/matrix-org/matrix-rust-sdk/pull/7469))
+
 -   Expose the new API as `OlmMachine.resetCrossSigning()` and
     `UncommittedCrossSigningReset`. Unlike `OlmMachine.bootstrapCrossSigning(true)`,
     the new cross-signing identity only replaces the old one in the store once
@@ -31,21 +36,19 @@
     after the server has accepted the signing-keys upload. Abandoning the
     reset, for example at the user-interactive authentication step, leaves
     the old identity in place.
-
-# matrix-sdk-crypto-wasm v19.0.1
-
--   Update matrix-rust-sdk to `0c23570`
-
-    -   Automatically close indexeddb connections when the DB is dropped.
-        ([#7469](https://github.com/matrix-org/matrix-rust-sdk/pull/7469))
-
--   Update vodozemac to 0.11.2, which fixes a panic when decoding Ed25519 keys
-    from Base64, along with several zeroization issues.
-    ([0.11.2](https://github.com/matrix-org/vodozemac/releases/tag/0.11.2))
+    ([#376](https://github.com/matrix-org/matrix-sdk-crypto-wasm/pull/376))
 
 -   The released binary is now stripped of debug symbols using `wasm-opt`.
     Developers can refer to GitHub releases going forward for the matching
     unstripped binary and symbol table mapping between them.
+    ([#374](https://github.com/matrix-org/matrix-sdk-crypto-wasm/pull/374))
+
+# matrix-sdk-crypto-wasm v19.0.1
+
+-   Update vodozemac to 0.11.2, which fixes a panic when decoding Ed25519 keys
+    from Base64, along with several zeroization issues.
+    ([0.11.2](https://github.com/matrix-org/vodozemac/releases/tag/0.11.2),
+    [#366](https://github.com/matrix-org/matrix-sdk-crypto-wasm/pull/366))
 
 # matrix-sdk-crypto-wasm v19.0.0
 
