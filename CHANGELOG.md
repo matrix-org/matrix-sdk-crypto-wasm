@@ -1,5 +1,8 @@
 # UNRELEASED
 
+-   Expose Typescript type definitions for `X509SignFn` and `X509ValidityFn`.
+    ([#379](https://github.com/matrix-org/matrix-sdk-crypto-wasm/pull/379))
+
 # matrix-sdk-crypto-wasm v19.1.0
 
 -   Update matrix-rust-sdk to `0063d31`
