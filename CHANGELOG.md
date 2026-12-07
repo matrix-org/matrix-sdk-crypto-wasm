@@ -1,5 +1,7 @@
 # UNRELEASED
 
+# matrix-sdk-crypto-wasm v19.2.0
+
 -   Update matrix-rust-sdk to `615b381`, which includes the following changes relevant to these bindings:
 
     -   The dehydrated device pickle key is now shared, via secret
