@@ -36,7 +36,8 @@ dwarf-debug-info = true
 # Tell wasm-opt to:
 #  * `-Oz`: optimise for size
 #  * `-g`: include the "name" section (which holds the printable names for
-#    symbols) in the output.
+#    symbols) in the output. A release binary with stripped debug symbols
+#    is prepared by `scripts/build.sh`.
 wasm-opt = ['-Oz', '-g']
 
 ################################################################################
@@ -83,7 +84,23 @@ vergen-gitcl = { version = "10.0.3", features = ["build"] }
 
 [dependencies.matrix-sdk-crypto]
 default-features = false
-features = ["js", "automatic-room-key-forwarding", "experimental-encrypted-state-events", "experimental-push-secrets", "experimental-x509-identity-verification", "rust-x509-verifier-impl"]
+features = [
+    "js",
+    "automatic-room-key-forwarding",
+
+    # MSC4362
+    "experimental-encrypted-state-events",
+
+    # MSC4385
+    "experimental-push-secrets",
+
+    # X.509 identity verification
+    "experimental-x509-identity-verification",
+    "rust-x509-verifier-impl",
+
+    # MSC3814: dehydrated devices
+    "unstable-msc3814",
+]
 git = "https://github.com/matrix-org/matrix-rust-sdk"
 
 [lints.rust]

@@ -1,6 +1,6 @@
 {
     "name": "@matrix-org/matrix-sdk-crypto-wasm",
-    "version": "19.0.1",
+    "version": "19.2.0",
     "homepage": "https://github.com/matrix-org/matrix-sdk-crypto-wasm",
     "description": "WebAssembly bindings of the matrix-sdk-crypto encryption library",
     "license": "Apache-2.0",
@@ -60,6 +60,7 @@
         "@types/jest": "^29.5.14",
         "@types/node": "^18.19.130",
         "babel-jest": "^29.7.0",
+        "binaryen": "^132.0.0",
         "cross-env": "^7.0.3",
         "eslint": "^8.57.1",
         "fake-indexeddb": "^4.0.2",
@@ -73,7 +74,7 @@
     "engines": {
         "node": ">= 18"
     },
-    "packageManager": "pnpm@10.30.3+sha512.c961d1e0a2d8e354ecaa5166b822516668b7f44cb5bd95122d590dd81922f606f5473b6d23ec4a5be05e7fcd18e8488d47d978bbe981872f1145d06e9a740017",
+    "packageManager": "pnpm@12.18.0",
     "scripts": {
         "lint": "pnpm lint:eslint && pnpm lint:prettier && pnpm lint:types",
         "lint:eslint": "eslint --max-warnings 0 tests",

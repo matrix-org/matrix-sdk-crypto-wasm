@@ -4,22 +4,77 @@
     bytes encoded in the QR code. MSC4388 binds the secure channel to these
     exact bytes, so this is the value to use in the additional authenticated
     data. `baseUrl` continues to return a normalised form of the URL.
-    [#364](https://github.com/matrix-org/matrix-sdk-crypto-wasm/pull/364)
+    ([#364](https://github.com/matrix-org/matrix-sdk-crypto-wasm/pull/364))
+
 -   Clarify in the docs of `QrCodeData.newMsc4388()` that the base URL is
     normalised before being encoded in the QR code, and that
     `intentData.msc4388.rawBaseUrl` should be used to get the encoded value.
-    [#364](https://github.com/matrix-org/matrix-sdk-crypto-wasm/pull/364)
+    ([#364](https://github.com/matrix-org/matrix-sdk-crypto-wasm/pull/364))
 
-# matrix-sdk-crypto-wasm v19.0.1
+# matrix-sdk-crypto-wasm v19.2.0
 
--   Update matrix-rust-sdk to `0c23570`
+-   Update matrix-rust-sdk to `615b381`, which includes the following changes relevant to these bindings:
+
+    -   The dehydrated device pickle key is now shared, via secret
+        gossiping, with the user's other devices that request it.
+        ([#7588](https://github.com/matrix-org/matrix-rust-sdk/pull/7588))
+
+    -   Update vodozemac to [v0.12.0](https://github.com/matrix-org/vodozemac/releases/tag/0.12.0).
+
+-   Expose new method `x509CertMatchesUserId`.
+    ([#380](https://github.com/matrix-org/matrix-sdk-crypto-wasm/pull/380))
+
+-   Expose Typescript type definitions for `X509SignFn` and `X509ValidityFn`.
+    ([#379](https://github.com/matrix-org/matrix-sdk-crypto-wasm/pull/379))
+
+# matrix-sdk-crypto-wasm v19.1.0
+
+-   Update matrix-rust-sdk to `0063d31`
+
+    -   Readwrite IndexedDB transactions in the crypto store now request
+        "strict" durability, so a transaction only counts as committed once
+        its changes have been written to persistent storage.
+        ([#7563](https://github.com/matrix-org/matrix-rust-sdk/pull/7563))
+
+    -   Decryption now retains the sticky marker of
+        [MSC4354](https://github.com/matrix-org/matrix-spec-proposals/pull/4354)
+        on the decrypted event.
+        ([#7508](https://github.com/matrix-org/matrix-rust-sdk/pull/7508))
+
+    -   Add `OlmMachine::reset_cross_signing()`, which generates a new
+        cross-signing identity without persisting it until the returned
+        handle is committed.
+        ([#7341](https://github.com/matrix-org/matrix-rust-sdk/pull/7341))
+
+    -   In-room verification requests addressed to another user are now
+        ignored, instead of being surfaced to every non-sender member of a
+        room with more than two members.
+        ([#7269](https://github.com/matrix-org/matrix-rust-sdk/pull/7269))
 
     -   Automatically close indexeddb connections when the DB is dropped.
         ([#7469](https://github.com/matrix-org/matrix-rust-sdk/pull/7469))
 
--   Update vodozemac to 0.11.2, which fixes a panic when decoding Ed25519 keys
-    from Base64, along with several zeroization issues.
-    ([0.11.2](https://github.com/matrix-org/vodozemac/releases/tag/0.11.2))
+-   Expose the new API as `OlmMachine.resetCrossSigning()` and
+    `UncommittedCrossSigningReset`. Unlike `OlmMachine.bootstrapCrossSigning(true)`,
+    the new cross-signing identity only replaces the old one in the store once
+    `UncommittedCrossSigningReset.commit()` is called, which should happen
+    after the server has accepted the signing-keys upload. Abandoning the
+    reset, for example at the user-interactive authentication step, leaves
+    the old identity in place.
+    ([#376](https://github.com/matrix-org/matrix-sdk-crypto-wasm/pull/376))
+
+-   The released binary is now stripped of debug symbols using `wasm-opt`.
+    Developers can refer to GitHub releases going forward for the matching
+    unstripped binary and symbol table mapping between them.
+    ([#374](https://github.com/matrix-org/matrix-sdk-crypto-wasm/pull/374))
+
+# matrix-sdk-crypto-wasm v19.0.1
+
+-   Update vodozemac to
+    [0.11.2](https://github.com/matrix-org/vodozemac/releases/tag/0.11.2),
+    which fixes a panic when decoding Ed25519 keys from Base64, along with
+    several zeroization issues.
+    ([#366](https://github.com/matrix-org/matrix-sdk-crypto-wasm/pull/366))
 
 # matrix-sdk-crypto-wasm v19.0.0
 
