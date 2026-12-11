@@ -53,7 +53,9 @@ describe(QrCodeData.name, () => {
         // Check the fields deserialised as expected
         const publicKeyBase64 = "tMs2dUFaUNY5Z6MVl93eY61kRXxC8Y0toDe6c/cvtzw";
         const rendezvousId = "01HX9K00Q1H6KPD47EG4G1T3XG";
-        const baseUrl = "https://synapse-oidc.lab.element.dev";
+        // The QR code encodes the base URL without a trailing `/`: `baseUrl` is normalised but `rawBaseUrl` is exact.
+        const baseUrl = "https://synapse-oidc.lab.element.dev/";
+        const rawBaseUrl = new TextEncoder().encode("https://synapse-oidc.lab.element.dev");
 
         expect(qrCodeData.publicKey.toBase64()).toStrictEqual(publicKeyBase64);
         expect(qrCodeData.mode).toStrictEqual(QrCodeIntent.Reciprocate);
@@ -62,6 +64,7 @@ describe(QrCodeData.name, () => {
         expect(mscData).toBeDefined();
         expect(mscData.rendezvousId).toStrictEqual(rendezvousId);
         expect(mscData.baseUrl).toStrictEqual(baseUrl);
+        expect(mscData.rawBaseUrl).toStrictEqual(rawBaseUrl);
 
         // Serialise and check the round-trip is correct
         const serialised = qrCodeData.toBase64();
@@ -102,6 +105,7 @@ describe(QrCodeData.name, () => {
             const publicKey = new Curve25519PublicKey("tMs2dUFaUNY5Z6MVl93eY61kRXxC8Y0toDe6c/cvtzw");
             const qrCodeData = QrCodeData.newMsc4388(publicKey, "rendezvous", input, QrCodeIntent.Login);
             expect(qrCodeData.intentData.msc4388.baseUrl).toStrictEqual(encoded);
+            expect(qrCodeData.intentData.msc4388.rawBaseUrl).toStrictEqual(new TextEncoder().encode(encoded));
         }
     });
 });
