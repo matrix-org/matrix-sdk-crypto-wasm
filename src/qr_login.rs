@@ -86,7 +86,8 @@ impl From<qr_login::QrCodeIntentData<'_>> for QrCodeIntentData {
                     rendezvous_id: rendezvous_id.to_string(),
                     base_url: base_url.to_string(),
                     // `base_url.to_string()` gives the normalised URL; use
-                    // `base_url.as_bytes()` to get the exact bytes from the QR code.
+                    // `base_url.as_bytes()` to get the exact bytes from the
+                    // QR code.
                     raw_base_url: base_url.as_bytes().to_vec(),
                 }),
             },
