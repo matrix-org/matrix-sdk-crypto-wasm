@@ -85,6 +85,10 @@ impl From<qr_login::QrCodeIntentData<'_>> for QrCodeIntentData {
                 msc_4388: Some(Msc4388IntentData {
                     rendezvous_id: rendezvous_id.to_string(),
                     base_url: base_url.to_string(),
+                    // `base_url.to_string()` gives the normalised URL; use
+                    // `base_url.as_bytes()` to get the exact bytes from the
+                    // QR code.
+                    raw_base_url: base_url.as_bytes().to_vec(),
                 }),
             },
         }
@@ -124,8 +128,21 @@ pub struct Msc4388IntentData {
 
     /// The base URL of the homeserver that the device generating the QR is
     /// using.
+    ///
+    /// This is a normalised form of the URL encoded in the QR code (e.g.
+    /// `https://example.org` becomes `https://example.org/`), suitable for
+    /// constructing request URLs. Use {@link rawBaseUrl} to get the exact value
+    /// encoded in the QR code.
     #[wasm_bindgen(getter_with_clone, js_name = "baseUrl")]
     pub base_url: String,
+
+    /// The base URL of the homeserver that the device generating the QR is
+    /// using, as the exact bytes encoded in the QR code.
+    ///
+    /// MSC4388 binds the secure channel to these exact bytes, so this is the
+    /// value to use for the base URL in the additional authenticated data.
+    #[wasm_bindgen(getter_with_clone, js_name = "rawBaseUrl")]
+    pub raw_base_url: Vec<u8>,
 }
 
 /// Data for the QR code login mechanism.
@@ -176,11 +193,19 @@ impl QrCodeData {
     }
 
     /// Create new {@link QrCodeData} from a given public key, a rendezvous ID
-    /// and, a base homeserver URL.
+    /// and a base homeserver URL.
     ///
     /// This creates a QR code which conforms to
     /// {@link https://github.com/matrix-org/matrix-spec-proposals/pull/4388 MSC4388} of the data
     /// format for QR login.
+    ///
+    /// The base URL is normalised before being encoded in the QR code (e.g. a
+    /// trailing `/` is added to `https://example.org`), so the encoded value
+    /// may differ from the string that was passed in. MSC4388 binds the
+    /// secure channel to the exact base URL in the QR code, so use
+    /// `intentData.msc4388.rawBaseUrl` on the returned {@link QrCodeData} as
+    /// the base URL in the additional authenticated data, rather than the
+    /// string passed in here.
     #[wasm_bindgen(js_name = "newMsc4388")]
     pub fn new_msc4388(
         public_key: Curve25519PublicKey,
