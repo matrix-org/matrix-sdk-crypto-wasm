@@ -1,5 +1,19 @@
 # UNRELEASED
 
+# matrix-sdk-crypto-wasm v19.3.0
+
+-   Update matrix-rust-sdk to `202a3fe`, which includes the following changes relevant to these bindings:
+
+    -   A dehydration key received via secret pushing is now imported
+        directly into the store, provided the sending device is verified.
+        ([#7617](https://github.com/matrix-org/matrix-rust-sdk/pull/7617))
+
+    -   After a client successfully verifies against another of the user's
+        devices, the dehydration key is now requested via secret gossiping if
+        it is not already cached, alongside the cross-signing keys and the
+        backup decryption key.
+        ([#6909](https://github.com/matrix-org/matrix-rust-sdk/pull/6909))
+
 # matrix-sdk-crypto-wasm v19.2.0
 
 -   Update matrix-rust-sdk to `615b381`, which includes the following changes relevant to these bindings:
