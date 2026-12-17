@@ -102,8 +102,3 @@ features = [
     "unstable-msc3814",
 ]
 git = "https://github.com/matrix-org/matrix-rust-sdk"
-
-[lints.rust]
-# Workaround for https://github.com/rustwasm/wasm-bindgen/issues/4283, while we work up the courage to upgrade
-# wasm-bindgen
-unexpected_cfgs = { level = "warn", check-cfg = ['cfg(wasm_bindgen_unstable_test_coverage)'] }
