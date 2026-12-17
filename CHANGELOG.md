@@ -1,5 +1,21 @@
 # UNRELEASED
 
+-   Update matrix-rust-sdk to `0.21.0`, which includes the following changes relevant to these bindings:
+
+    -   MATRIXSEC-2026-1882 (Critical,
+        [GHSA-f7mj-mq4w-h54w](https://github.com/matrix-org/matrix-rust-sdk/security/advisories/GHSA-f7mj-mq4w-h54w))
+
+    -   MATRIXSEC-2026-1897 (Critical,
+        [GHSA-45gv-27rj-p9hg](https://github.com/matrix-org/matrix-rust-sdk/security/advisories/GHSA-45gv-27rj-p9hg))
+
+    -   MATRIXSEC-2026-1903 (Critical,
+        [GHSA-847h-2gmw-xp5h](https://github.com/matrix-org/matrix-rust-sdk/security/advisories/GHSA-847h-2gmw-xp5h))
+
+    -   MATRIXSEC-2026-1894 (Critical,
+        [GHSA-88h7-52fr-r3r8](https://github.com/matrix-org/matrix-rust-sdk/security/advisories/GHSA-88h7-52fr-r3r8))
+
+-   **SECURITY** Update serde_json to `1.0.157`, which includes a fix to [RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650).
+
 # matrix-sdk-crypto-wasm v19.3.0
 
 -   Update matrix-rust-sdk to `202a3fe`, which includes the following changes relevant to these bindings:
