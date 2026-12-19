@@ -60,27 +60,27 @@ qrcode = ["matrix-sdk-crypto/qrcode", "dep:matrix-sdk-qrcode"]
 
 [dependencies]
 console_error_panic_hook = "0.1.7"
-futures-util = "0.3.27"
-http = "1.5.0"
-js-sys = "0.3.105"
-matrix-sdk-common = { features = ["js",  "experimental-encrypted-state-events"] , git = "https://github.com/matrix-org/matrix-rust-sdk" }
-matrix-sdk-indexeddb = { default-features = false, features = ["e2e-encryption"] , git = "https://github.com/matrix-org/matrix-rust-sdk" }
-matrix-sdk-qrcode = { optional = true , git = "https://github.com/matrix-org/matrix-rust-sdk" }
+futures-util = "0.3.34"
+http = "1.6.0"
+js-sys = "0.3.107"
+matrix-sdk-common = { features = ["js",  "experimental-encrypted-state-events"] , version = "0.21.0" }
+matrix-sdk-indexeddb = { default-features = false, features = ["e2e-encryption"] , version = "0.21.0"}
+matrix-sdk-qrcode = { optional = true , version = "0.21.0" }
 rustls-pki-types = { version = "1.15.1", optional = true, default-features = false, features = ["alloc", "web"] }
-serde = "1.0.229"
-serde_json = "1.0.151"
+serde = "1.0.230"
+serde_json = "1.0.157"
 serde-wasm-bindgen = "0.6.5"
-thiserror = "2.0.20"
-tracing = { version = "0.1.44", default-features = false, features = ["std"] }
-tracing-subscriber = { version = "0.3.23", default-features = false, features = ["registry", "std", "ansi"] }
-url = "2.5.8"
-wasm-bindgen = "0.2.128"
-wasm-bindgen-futures = "0.4.78"
-zeroize = "1.9.0"
-wasm-bindgen-test = "0.3.78"
+thiserror = "2.0.21"
+tracing = { version = "0.1.45", default-features = false, features = ["std"] }
+tracing-subscriber = { version = "0.3.24", default-features = false, features = ["registry", "std", "ansi"] }
+url = "2.5.9"
+wasm-bindgen = "0.2.130"
+wasm-bindgen-futures = "0.4.80"
+zeroize = "1.9.2"
+wasm-bindgen-test = "0.3.80"
 
 [build-dependencies]
-vergen-gitcl = { version = "10.0.3", features = ["build"] }
+vergen-gitcl = { version = "10.1.0", features = ["build"] }
 
 [dependencies.matrix-sdk-crypto]
 default-features = false
@@ -101,9 +101,4 @@ features = [
     # MSC3814: dehydrated devices
     "unstable-msc3814",
 ]
-git = "https://github.com/matrix-org/matrix-rust-sdk"
-
-[lints.rust]
-# Workaround for https://github.com/rustwasm/wasm-bindgen/issues/4283, while we work up the courage to upgrade
-# wasm-bindgen
-unexpected_cfgs = { level = "warn", check-cfg = ['cfg(wasm_bindgen_unstable_test_coverage)'] }
+version = "0.21.0"

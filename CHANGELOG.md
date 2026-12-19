@@ -11,6 +11,38 @@
     `intentData.msc4388.rawBaseUrl` should be used to get the encoded value.
     ([#364](https://github.com/matrix-org/matrix-sdk-crypto-wasm/pull/364))
 
+# matrix-sdk-crypto-wasm v19.3.1
+
+-   **SECURITY** Update matrix-rust-sdk to `0.21.0`, which includes the following changes relevant to these bindings:
+
+    -   MATRIXSEC-2026-1882 (Critical,
+        [GHSA-f7mj-mq4w-h54w](https://github.com/matrix-org/matrix-rust-sdk/security/advisories/GHSA-f7mj-mq4w-h54w))
+
+    -   MATRIXSEC-2026-1897 (Critical,
+        [GHSA-45gv-27rj-p9hg](https://github.com/matrix-org/matrix-rust-sdk/security/advisories/GHSA-45gv-27rj-p9hg))
+
+    -   MATRIXSEC-2026-1903 (Critical,
+        [GHSA-847h-2gmw-xp5h](https://github.com/matrix-org/matrix-rust-sdk/security/advisories/GHSA-847h-2gmw-xp5h))
+
+    -   MATRIXSEC-2026-1894 (Critical,
+        [GHSA-88h7-52fr-r3r8](https://github.com/matrix-org/matrix-rust-sdk/security/advisories/GHSA-88h7-52fr-r3r8))
+
+-   **SECURITY** Update serde_json to `1.0.157`, which includes a fix to [RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650).
+
+# matrix-sdk-crypto-wasm v19.3.0
+
+-   Update matrix-rust-sdk to `202a3fe`, which includes the following changes relevant to these bindings:
+
+    -   A dehydration key received via secret pushing is now imported
+        directly into the store, provided the sending device is verified.
+        ([#7617](https://github.com/matrix-org/matrix-rust-sdk/pull/7617))
+
+    -   After a client successfully verifies against another of the user's
+        devices, the dehydration key is now requested via secret gossiping if
+        it is not already cached, alongside the cross-signing keys and the
+        backup decryption key.
+        ([#6909](https://github.com/matrix-org/matrix-rust-sdk/pull/6909))
+
 # matrix-sdk-crypto-wasm v19.2.0
 
 -   Update matrix-rust-sdk to `615b381`, which includes the following changes relevant to these bindings:
