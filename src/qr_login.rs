@@ -133,7 +133,7 @@ pub struct Msc4388IntentData {
     /// `https://example.org` becomes `https://example.org/`), suitable for
     /// constructing request URLs. Use {@link rawBaseUrl} to get the exact value
     /// encoded in the QR code.
-    #[wasm_bindgen(getter_with_clone, js_name = "baseUrl")]
+    #[wasm_bindgen(readonly, getter_with_clone, js_name = "baseUrl")]
     pub base_url: String,
 
     /// The base URL of the homeserver that the device generating the QR is
@@ -141,7 +141,7 @@ pub struct Msc4388IntentData {
     ///
     /// MSC4388 binds the secure channel to these exact bytes, so this is the
     /// value to use for the base URL in the additional authenticated data.
-    #[wasm_bindgen(getter_with_clone, js_name = "rawBaseUrl")]
+    #[wasm_bindgen(readonly, getter_with_clone, js_name = "rawBaseUrl")]
     pub raw_base_url: Vec<u8>,
 }
 

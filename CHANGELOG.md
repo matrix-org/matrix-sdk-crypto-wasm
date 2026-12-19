@@ -3,7 +3,8 @@
 -   Add `Msc4388IntentData.rawBaseUrl`, which returns the base URL as the exact
     bytes encoded in the QR code. MSC4388 binds the secure channel to these
     exact bytes, so this is the value to use in the additional authenticated
-    data. `baseUrl` continues to return a normalised form of the URL.
+    data. `baseUrl` continues to return a normalised form of the URL, and is
+    now `readonly`.
     ([#364](https://github.com/matrix-org/matrix-sdk-crypto-wasm/pull/364))
 
 -   Clarify in the docs of `QrCodeData.newMsc4388()` that the base URL is
