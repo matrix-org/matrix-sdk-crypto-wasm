@@ -1,5 +1,20 @@
 # UNRELEASED
 
+-   **BREAKING**: `X509SignFn` callbacks now receive the `UserId` of the signing
+    user as their first argument, before the message to be signed. Existing
+    callbacks must be updated to accept `(signingUserId, message)`.
+    ([#389](https://github.com/matrix-org/matrix-sdk-crypto-wasm/pull/389))
+
+-   Update matrix-rust-sdk to `0b5a3e1`, which includes the following changes relevant to these bindings:
+
+    -   `x509CertMatchesUserId` now accepts certificate chains, and ignores all
+        but the first certificate.
+        ([#7641](https://github.com/matrix-org/matrix-rust-sdk/pull/7641))
+
+    -   [**breaking**] The `RawX509Signer::sign` trait function receives an
+        additional argument, giving the user ID of the signing user.
+        ([#7648](https://github.com/matrix-org/matrix-rust-sdk/pull/7648))
+
 -   Add `Msc4388IntentData.rawBaseUrl`, which returns the base URL as the exact
     bytes encoded in the QR code. MSC4388 binds the secure channel to these
     exact bytes, so this is the value to use in the additional authenticated
