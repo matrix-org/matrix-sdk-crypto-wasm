@@ -8,6 +8,7 @@ use std::{
 };
 
 use js_sys::{Promise, Uint8Array};
+use matrix_sdk_common::{ruma::UserId, BoxFuture};
 use matrix_sdk_crypto::{
     x509::{
         RawX509Signature, RawX509Signer, ValidityError, X509SignatureScheme,
@@ -55,7 +56,7 @@ enum JsSignerError {
 /// via X.509.
 ///
 /// See the typescript documentation below.
-pub type X509SignFn = js_sys::Function<fn(Uint8Array) -> Promise<JsValue>>;
+pub type X509SignFn = js_sys::Function<fn(JsValue, Uint8Array) -> Promise<JsValue>>;
 
 #[wasm_bindgen(typescript_custom_section)]
 const X509_SIGN_FN_TYPE: &str = r#"
@@ -63,12 +64,15 @@ const X509_SIGN_FN_TYPE: &str = r#"
  * The type of the user-provided JavaScript signer function for signing items
  * via X.509.
  *
- * The function is called with one argument:
+ * The function is called with two arguments:
+ *
+ *  * the {@link UserId} of the user we are signing for. Can be used to check
+ *    that we have a valid certificate, via {@link x509CertMatchesUserId}.
  *
  *  * a `Uint8Array` containing the raw data to be signed (typically an object
  *    serialised with canonical JSON).
  */
-export type X509SignFn = (message: Uint8Array) => Promise<X509SignerResult>;
+export type X509SignFn = (signingUserId: UserId, message: Uint8Array) => Promise<X509SignerResult>;
 
 /**
  * The result type for an {@link X509SignFn}.
@@ -131,10 +135,11 @@ struct JsRawX509Signer {
 
 #[cfg(not(target_family = "wasm"))]
 impl RawX509Signer for JsRawX509Signer {
-    fn sign(
-        &self,
+    fn sign<'a>(
+        &'a self,
+        _signing_user_id: &'a UserId,
         _message: Vec<u8>,
-    ) -> Pin<Box<dyn Future<Output = Result<RawX509Signature, SignatureError>> + Send>> {
+    ) -> BoxFuture<'a, Result<RawX509Signature, SignatureError>> {
         panic!("Can't use RawX509Signer outside of a WASM target");
     }
 
@@ -147,13 +152,14 @@ impl RawX509Signer for JsRawX509Signer {
 
 #[cfg(target_family = "wasm")]
 impl RawX509Signer for JsRawX509Signer {
-    fn sign(
-        &self,
+    fn sign<'a>(
+        &'a self,
+        signing_user_id: &'a UserId,
         message: Vec<u8>,
-    ) -> Pin<Box<dyn Future<Output = Result<RawX509Signature, SignatureError>>>> {
+    ) -> BoxFuture<'a, Result<RawX509Signature, SignatureError>> {
         // We break out the implementation into a not WASM-only function to aid
         // development and testing
-        self.do_sign(message)
+        self.do_sign(signing_user_id, message)
     }
 
     /// Return the "not after" time for the certificate's validity
@@ -174,10 +180,13 @@ impl From<JsSignerError> for SignatureError {
 impl JsRawX509Signer {
     fn do_sign(
         &self,
+        signing_user_id: &UserId,
         message: Vec<u8>,
     ) -> Pin<Box<dyn Future<Output = Result<RawX509Signature, SignatureError>>>> {
-        let signature_promise_result =
-            self.signer_fn.call(&JsValue::NULL, (&Uint8Array::new_from_slice(&message),));
+        let signing_user_id = identifiers::UserId::from(signing_user_id.to_owned());
+        let signature_promise_result = self
+            .signer_fn
+            .call(&JsValue::NULL, (&signing_user_id.into(), &Uint8Array::new_from_slice(&message)));
 
         let signature_promise = match signature_promise_result {
             Ok(p) => p,
@@ -236,6 +245,9 @@ async fn await_signing_result(
 /// given User ID.
 ///
 /// Returns `false` for unparseable certificates.
+///
+/// Everything after the first certificate in `certificate_pem` is ignored, so
+/// it is safe to pass a certificate chain.
 #[wasm_bindgen(js_name = "x509CertMatchesUserId")]
 pub fn x509_cert_matches_user_id(user_id: &identifiers::UserId, certificate_pem: &str) -> bool {
     matrix_sdk_crypto::x509::cert_matches_user_id(&user_id.inner, certificate_pem)
