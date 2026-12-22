@@ -263,7 +263,7 @@ eXmIj7ZEOIsufPdiYuKDp/aUdgUHmuCGyegfoCJze36SdFX5q6z8Aq5nKPtz+FM=
                 undefined,
                 undefined,
                 undefined,
-                async (item: Uint8Array) => {
+                async (_signingUserId: UserId, item: Uint8Array) => {
                     return {
                         signature_bytes: item,
                         certificate_chain: "MY CHAIN",
@@ -284,7 +284,7 @@ eXmIj7ZEOIsufPdiYuKDp/aUdgUHmuCGyegfoCJze36SdFX5q6z8Aq5nKPtz+FM=
                 storeHandle,
                 undefined,
                 undefined,
-                async (item: Uint8Array) => {
+                async (_signingUserId: UserId, item: Uint8Array) => {
                     return {
                         signature_bytes: item,
                         certificate_chain: "MY CHAIN",
